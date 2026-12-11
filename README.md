@@ -50,7 +50,13 @@ nexus-ai/
 ```
 
 Environment Variables
-Copy .env.example to backend/.env and frontend/.env.local, then configure:
+Configure environment variables in Vercel Project Settings (for production) and locally in frontend/.env.local / backend/.env:
+
+DATABASE_URL — PostgreSQL / Supabase connection string
+
+JWT_SECRET — Secret signing key for JWT session tokens
+
+NEXT_PUBLIC_API_URL — Optional API base URL (defaults to /api when deployed as unified Next.js routes on Vercel)
 
 # Database
 DATABASE_URL=postgresql://<user>:<password>@<host>:<port>/<database>
