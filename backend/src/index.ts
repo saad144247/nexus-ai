@@ -15,11 +15,22 @@ dotenv.config();
 
 const app = express();
 const PORT = Number(process.env.PORT) || 4000;
-const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:3000';
+const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:3000')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
+
+app.set('trust proxy', 1);
 
 app.use(
   cors({
-    origin: FRONTEND_URL,
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+        return;
+      }
+      callback(new Error('Not allowed by CORS'));
+    },
     credentials: true,
   })
 );
@@ -39,5 +50,5 @@ app.use('/api/reports', reportRoutes);
 app.use('/api/settings', settingsRoutes);
 
 app.listen(PORT, () => {
-  console.log(`🚀 Nexus AI Backend running on http://localhost:${PORT}`);
+  console.log(`Nexus AI Backend running on port ${PORT}`);
 });
