@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="nexusGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#4F46E5" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#nexusGrad)" />
+  <path d="M20 44V20h5.4l13.2 16.4V20H44v24h-5.2L25.4 27.4V44H20z" fill="#FFFFFF" />
+  <circle cx="46" cy="18" r="4" fill="#A5B4FC" />
+</svg>
